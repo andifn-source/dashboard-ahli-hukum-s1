@@ -29,7 +29,7 @@
       ]
     },
     {
-      "source": "/data/(.*)",
+      "source": "/database-hukum.js",
       "headers": [
         {
           "key": "Cache-Control",

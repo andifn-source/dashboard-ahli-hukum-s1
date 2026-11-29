@@ -1,4 +1,4 @@
-let DB = { prinsip: [], kamus: [], peraturan: [], kuhp: [], rumus: [], habits: [], checklist: [], thinking: [], wajib: [] };
+const DB = window.DB || { prinsip: [], kamus: [], peraturan: [], kuhp: [], rumus: [], habits: [], checklist: [], thinking: [], wajib: [] };
 
 // Safe localStorage helpers
     function loadStore(key, fallback) {
@@ -1071,42 +1071,26 @@ let DB = { prinsip: [], kamus: [], peraturan: [], kuhp: [], rumus: [], habits: [
         });
       }
 
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      // Register Service Worker only on HTTP/HTTPS (Vercel / Local Server)
+      if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
     }
 
-    // Async Init — Load Database JSON
-    window.addEventListener('DOMContentLoaded', async () => {
-      const overlay = $('appLoadingOverlay');
-      const statusText = $('loadingStatusText');
-      try {
-        const res = await fetch('./data/database-hukum.json', { cache: 'default' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        DB = await res.json();
-
-        const totalAll = DB.prinsip.length + DB.kamus.length + DB.peraturan.length + DB.kuhp.length + DB.rumus.length + DB.habits.length + DB.checklist.length + DB.thinking.length + DB.wajib.length;
-        $('kpiTotalAll').textContent = totalAll.toLocaleString('id-ID');
-        $('kpiPrinsip').textContent = DB.prinsip.length.toLocaleString('id-ID');
-        $('kpiKamus').textContent = DB.kamus.length.toLocaleString('id-ID');
-        $('kpiRegKuhp').textContent = (DB.peraturan.length + DB.kuhp.length).toLocaleString('id-ID');
-
-        updateBookmarkBadge();
-        renderChecklist();
-        initCharts();
-        bindEvents();
-        setupPwaAndShare();
-
-        if (overlay) {
-          overlay.classList.add('opacity-0', 'pointer-events-none');
-          setTimeout(() => overlay.remove(), 320);
-        }
-      } catch (err) {
-        console.error('Gagal memuat database:', err);
-        if (statusText) {
-          statusText.textContent = 'Gagal memuat data/database-hukum.json. Pastikan dijalankan melalui server (Vercel / Live Server).';
-          statusText.classList.remove('text-slate-400');
-          statusText.classList.add('text-rose-400');
-        }
+    // Init — Synchronous via window.DB (works on file:// AND Vercel!)
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!window.DB || !Array.isArray(window.DB.prinsip)) {
+        alert('File database-hukum.js tidak ditemukan! Pastikan file database-hukum.js berada di folder yang sama dengan index.html.');
+        return;
       }
+      const totalAll = DB.prinsip.length + DB.kamus.length + DB.peraturan.length + DB.kuhp.length + DB.rumus.length + DB.habits.length + DB.checklist.length + DB.thinking.length + DB.wajib.length;
+      $('kpiTotalAll').textContent = totalAll.toLocaleString('id-ID');
+      $('kpiPrinsip').textContent = DB.prinsip.length.toLocaleString('id-ID');
+      $('kpiKamus').textContent = DB.kamus.length.toLocaleString('id-ID');
+      $('kpiRegKuhp').textContent = (DB.peraturan.length + DB.kuhp.length).toLocaleString('id-ID');
+      updateBookmarkBadge();
+      renderChecklist();
+      initCharts();
+      bindEvents();
+      setupPwaAndShare();
     });

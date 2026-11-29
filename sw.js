@@ -1,13 +1,13 @@
-const CACHE_NAME = 'ahli-hukum-s1-v1';
+const CACHE_NAME = 'ahli-hukum-s1-v2';
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/app.js',
+  '/database-hukum.js',
   '/manifest.json',
-  '/data/database-hukum.json',
-  '/icons/icon.svg',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png'
+  '/icon.svg',
+  '/icon-192.png',
+  '/icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {

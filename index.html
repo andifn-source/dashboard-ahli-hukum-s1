@@ -12,9 +12,9 @@
   <meta property="og:title" content="Dashboard Ahli Hukum S1 — Basis Data 5.423 Entri" />
   <meta property="og:description" content="Akses 1.400 Prinsip Hukum, 3.025 Kamus Hukum, 478 Sumber Peraturan, 440 Pasal KUHP Baru, serta Workbench Analisis Perkara." />
   <meta property="og:type" content="website" />
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
-  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,17 +42,6 @@
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased overflow-x-hidden min-h-screen flex flex-col">
-
-  <!-- Loading Overlay -->
-  <div id="appLoadingOverlay" class="fixed inset-0 z-50 bg-slate-900/95 text-white flex flex-col items-center justify-center p-6 transition-opacity duration-300">
-    <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center mb-4 animate-pulse">
-      <svg class="w-7 h-7 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-7-4h14M5 8l3-5 3 5a3 3 0 0 1-6 0Zm8 0 3-5 3 5a3 3 0 0 1-6 0Z"/>
-      </svg>
-    </div>
-    <h2 class="text-base font-bold tracking-tight">Memuat Basis Data Hukum S1...</h2>
-    <p id="loadingStatusText" class="text-xs text-slate-400 mt-1">Mengindeks 5.423 entri hukum (mode online &amp; offline)</p>
-  </div>
 
   <!-- Top Navigation & Global Search -->
   <header class="sticky top-0 z-30 bg-slate-900 text-white border-b border-slate-800 shadow-sm">
@@ -567,6 +556,7 @@
     Sumber Data: <strong>MENJADI AHLI HUKUM S1.xlsx</strong> · Aplikasi Web (PWA) di Vercel · Mendukung akses publik &amp; mode offline.
   </footer>
 
-    <script src="./app.js" defer></script>
+    <script src="./database-hukum.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
