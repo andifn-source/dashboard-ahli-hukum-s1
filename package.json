@@ -1,0 +1,18 @@
+{
+  "name": "dashboard-ahli-hukum-s1",
+  "version": "1.0.0",
+  "description": "Dashboard Aplikasi Web (PWA) Basis Data Hukum S1 \u2014 5.423 Entri Terstruktur siap deploy ke Vercel",
+  "scripts": {
+    "dev": "npx serve .",
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "hukum",
+    "s1-hukum",
+    "kuhp",
+    "kamus-hukum",
+    "pwa",
+    "vercel"
+  ],
+  "license": "MIT"
+}

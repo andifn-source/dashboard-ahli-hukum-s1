@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Database Hukum S1 — Menjadi Ahli Hukum</title>
+  <meta name="description" content="Aplikasi Dashboard Basis Data Hukum S1 — 5.423 entri Prinsip Hukum, Kamus Hukum, Sumber Peraturan, Tafsiran KUHP Baru, dan Analisis Perkara." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ahli Hukum S1" />
+  <meta property="og:title" content="Dashboard Ahli Hukum S1 — Basis Data 5.423 Entri" />
+  <meta property="og:description" content="Akses 1.400 Prinsip Hukum, 3.025 Kamus Hukum, 478 Sumber Peraturan, 440 Pasal KUHP Baru, serta Workbench Analisis Perkara." />
+  <meta property="og:type" content="website" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tab-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.15);
+    }
+    .subtab-btn.active {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased overflow-x-hidden min-h-screen flex flex-col">
+
+  <!-- Loading Overlay -->
+  <div id="appLoadingOverlay" class="fixed inset-0 z-50 bg-slate-900/95 text-white flex flex-col items-center justify-center p-6 transition-opacity duration-300">
+    <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center mb-4 animate-pulse">
+      <svg class="w-7 h-7 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-7-4h14M5 8l3-5 3 5a3 3 0 0 1-6 0Zm8 0 3-5 3 5a3 3 0 0 1-6 0Z"/>
+      </svg>
+    </div>
+    <h2 class="text-base font-bold tracking-tight">Memuat Basis Data Hukum S1...</h2>
+    <p id="loadingStatusText" class="text-xs text-slate-400 mt-1">Mengindeks 5.423 entri hukum (mode online &amp; offline)</p>
+  </div>
+
+  <!-- Top Navigation & Global Search -->
+  <header class="sticky top-0 z-30 bg-slate-900 text-white border-b border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-7-4h14M5 8l3-5 3 5a3 3 0 0 1-6 0Zm8 0 3-5 3 5a3 3 0 0 1-6 0Z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">Dashboard Ahli Hukum S1</h1>
+          <p class="text-xs text-slate-400 truncate">Basis Data Excel: 5.423 Entri Terstruktur</p>
+        </div>
+      </div>
+
+      <!-- Global Omnisearch -->
+      <div class="relative flex-1 min-w-[220px] max-w-md order-3 sm:order-2 w-full sm:w-auto">
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"/>
+          </svg>
+          <input id="globalSearchInput" type="search" autocomplete="off" placeholder="Cari lintas asas, kamus, UU, Pasal KUHP..." class="w-full pl-9 pr-9 py-2 text-sm rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400/70 focus:border-amber-400" />
+          <button id="clearGlobalSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs px-1" aria-label="Hapus pencarian">&times;</button>
+        </div>
+        <div id="globalSearchDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-white text-slate-900 rounded-xl shadow-2xl border border-slate-200 max-h-96 overflow-y-auto z-50"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 order-2 sm:order-3">
+        <button id="installPwaBtn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-semibold transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 10l5 5m0 0 5-5m-5 5V3"/></svg>
+          <span class="hidden lg:inline">Install App</span>
+        </button>
+        <button id="shareAppBtn" type="button" title="Bagikan tautan aplikasi" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-medium transition">
+          <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12s-.114-.938-.316-1.342m0 2.684a3 3 0 1 1 0-2.684m0 2.684 6.632 3.316m-6.632-6 6.632-3.316m0 0a3 3 0 1 0 5.367-2.684 3 3 0 0 0-5.367 2.684Zm0 9.316a3 3 0 1 0 5.368 2.684 3 3 0 0 0-5.368-2.684Z"/></svg>
+          <span class="hidden xl:inline">Bagikan</span>
+        </button>
+        <button id="openBookmarksBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-medium transition">
+          <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path d="M6 3a2 2 0 0 0-2 2v16l8-4 8 4V5a2 2 0 0 0-2-2H6Z"/></svg>
+          <span class="hidden md:inline">Bookmark</span>
+          <span id="bookmarkCountBadge" class="px-1.5 py-0.5 text-xs rounded-full bg-amber-500 text-slate-950 font-bold">0</span>
+        </button>
+        <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-semibold transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <span class="hidden sm:inline">Ekspor CSV</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Tab Bar -->
+    <div class="bg-white text-slate-700 border-b border-slate-200">
+      <nav class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="Navigasi Utama">
+        <button type="button" data-tab="overview" class="tab-btn active shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition hover:bg-slate-100">Ringkasan</button>
+        <button type="button" data-tab="prinsip" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition hover:bg-slate-100">Prinsip Hukum <span class="ml-1 text-xs opacity-75">1.400</span></button>
+        <button type="button" data-tab="kamus" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition hover:bg-slate-100">Kamus Hukum <span class="ml-1 text-xs opacity-75">3.025</span></button>
+        <button type="button" data-tab="peraturan" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition hover:bg-slate-100">Sumber Peraturan <span class="ml-1 text-xs opacity-75">478</span></button>
+        <button type="button" data-tab="kuhp" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition hover:bg-slate-100">Tafsiran KUHP <span class="ml-1 text-xs opacity-75">440</span></button>
+        <button type="button" data-tab="analisis" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition hover:bg-slate-100">Analisis Perkara &amp; Habits</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Entri Database</span>
+            <span class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center font-bold text-sm">DB</span>
+          </div>
+          <div class="mt-3">
+            <div id="kpiTotalAll" class="text-3xl font-extrabold text-slate-900">5.423</div>
+            <p class="text-xs text-slate-500 mt-1">6 sheet aktif terindeks penuh</p>
+          </div>
+        </div>
+
+        <button type="button" data-jump-tab="prinsip" class="text-left bg-white hover:border-indigo-300 rounded-2xl p-5 border border-slate-200 shadow-sm transition flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Prinsip &amp; Asas Hukum</span>
+            <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold text-sm">P</span>
+          </div>
+          <div class="mt-3">
+            <div id="kpiPrinsip" class="text-3xl font-extrabold text-slate-900">1.400</div>
+            <p class="text-xs text-slate-500 mt-1">Pidana (450) · Perdata (450) · HTN (500)</p>
+          </div>
+        </button>
+
+        <button type="button" data-jump-tab="kamus" class="text-left bg-white hover:border-amber-300 rounded-2xl p-5 border border-slate-200 shadow-sm transition flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">Kamus Istilah Hukum</span>
+            <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold text-sm">K</span>
+          </div>
+          <div class="mt-3">
+            <div id="kpiKamus" class="text-3xl font-extrabold text-slate-900">3.025</div>
+            <p class="text-xs text-slate-500 mt-1">6 bidang hukum (500–525 istilah/bidang)</p>
+          </div>
+        </button>
+
+        <button type="button" data-jump-tab="peraturan" class="text-left bg-white hover:border-emerald-300 rounded-2xl p-5 border border-slate-200 shadow-sm transition flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Peraturan &amp; Tafsiran KUHP</span>
+            <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-sm">UU</span>
+          </div>
+          <div class="mt-3">
+            <div id="kpiRegKuhp" class="text-3xl font-extrabold text-slate-900">918</div>
+            <p class="text-xs text-slate-500 mt-1">478 Peraturan/Putusan · 440 Pasal KUHP</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm lg:col-span-2">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">Distribusi Entri per Modul &amp; Bidang Kamus</h2>
+              <p class="text-xs text-slate-500">Jumlah entri terverifikasi dari seluruh sheet Excel</p>
+            </div>
+          </div>
+          <div class="relative h-72">
+            <canvas id="chartModules"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="mb-3">
+            <h2 class="text-sm font-bold text-slate-900">Proporsi Sumber Peraturan (478)</h2>
+            <p class="text-xs text-slate-500">UU, Putusan MK, UU Keperdataan, PERMA, Yurisprudensi</p>
+          </div>
+          <div class="relative h-72">
+            <canvas id="chartPeraturan"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Language Distribution + Quick Highlights -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm lg:col-span-2">
+          <div class="mb-3">
+            <h2 class="text-sm font-bold text-slate-900">Distribusi Bahasa Istilah (Kamus Pidana, Perdata &amp; Korporasi)</h2>
+            <p class="text-xs text-slate-500">1.500 istilah yang memiliki atribut bahasa asal pada database</p>
+          </div>
+          <div class="relative h-72">
+            <canvas id="chartLanguages"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30">Workbench Studi Hukum</span>
+            <h2 class="text-lg font-bold mt-3">Siap Menganalisis Perkara?</h2>
+            <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+              Gunakan 25 komponen Rumus Analisis Perkara, 15 Checklist Berpikir Hukum interaktif, 20 Tahap Habits, dan 10 Legal Thinking Matrix langsung dari database Excel.
+            </p>
+          </div>
+          <div class="bg-slate-800/80 rounded-xl p-4 border border-slate-700 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-300">Progres Checklist Berpikir</span>
+              <span id="overviewChecklistPct" class="font-bold text-amber-400">0%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+              <div id="overviewChecklistBar" class="h-full bg-amber-400 rounded-full transition-all duration-300" style="width:0%"></div>
+            </div>
+            <p id="overviewChecklistCount" class="text-[11px] text-slate-400">0 dari 15 item terpenuhi</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-jump-tab="analisis" class="px-3 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition text-center">Buka Analisis Perkara</button>
+            <button type="button" data-jump-tab="kuhp" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-xs transition text-center">Jelajahi Tafsiran KUHP</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PRINSIP HUKUM -->
+    <section id="tab-prinsip" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Prinsip &amp; Asas Hukum</h2>
+            <p class="text-xs text-slate-500">Kumpulan asas, prinsip, dan doktrin Hukum Pidana, Keperdataan, serta Tata Negara.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="prinsipSearch" type="search" placeholder="Cari asas / penjelasan..." class="px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 w-full sm:w-64" />
+            <select id="prinsipCatFilter" class="px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+              <option value="ALL">Semua Bidang (1.400)</option>
+              <option value="Hukum Pidana">Hukum Pidana (450)</option>
+              <option value="Hukum Keperdataan">Hukum Keperdataan (450)</option>
+              <option value="Hukum Tata Negara">Hukum Tata Negara (500)</option>
+            </select>
+            <button id="prinsipBookmarkOnly" type="button" class="px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white hover:bg-slate-50 transition">Hanya Bookmark</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-500 border-t border-slate-100 pt-3">
+          <span id="prinsipCountInfo">Menampilkan 0 hasil</span>
+          <div class="flex items-center gap-2">
+            <label for="prinsipPageSize">Tampil:</label>
+            <select id="prinsipPageSize" class="border border-slate-300 rounded px-2 py-1 text-xs bg-white">
+              <option value="25" selected>25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead class="bg-slate-100 text-slate-700 text-xs uppercase tracking-wider">
+              <tr>
+                <th class="py-3 px-3 w-16">No</th>
+                <th class="py-3 px-3 w-40">Bidang</th>
+                <th class="py-3 px-3 w-1/3">Asas / Prinsip / Doktrin</th>
+                <th class="py-3 px-3">Arti &amp; Penjelasan</th>
+                <th class="py-3 px-3 w-20 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="prinsipTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+
+        <div id="prinsipPagination" class="flex items-center justify-between pt-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KAMUS HUKUM -->
+    <section id="tab-kamus" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Kamus Istilah Hukum</h2>
+            <p class="text-xs text-slate-500">3.025 istilah hukum lintas 6 bidang spesialis lengkap dengan bahasa asal dan definisi.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="kamusSearch" type="search" placeholder="Cari istilah / arti..." class="px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 w-full sm:w-56" />
+            <select id="kamusCatFilter" class="px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+              <option value="ALL">Semua Bidang (3.025)</option>
+              <option value="Hukum Pidana">Hukum Pidana (500)</option>
+              <option value="Hukum Keperdataan">Hukum Keperdataan (500)</option>
+              <option value="Hukum Korporasi Pidana">Hukum Korporasi Pidana (500)</option>
+              <option value="Hukum Kesehatan">Hukum Kesehatan (525)</option>
+              <option value="Hukum Ketenagakerjaan">Hukum Ketenagakerjaan (500)</option>
+              <option value="Hukum Tata Negara">Hukum Tata Negara (500)</option>
+            </select>
+            <select id="kamusLangFilter" class="px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+              <option value="ALL">Semua Bahasa</option>
+              <option value="Inggris">Inggris</option>
+              <option value="Belanda">Belanda</option>
+              <option value="Latin">Latin</option>
+              <option value="Indonesia">Indonesia</option>
+              <option value="Umum">Umum (Kesehatan/Naker/HTN)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-500 border-t border-slate-100 pt-3">
+          <span id="kamusCountInfo">Menampilkan 0 hasil</span>
+          <div class="flex items-center gap-2">
+            <label for="kamusPageSize">Tampil:</label>
+            <select id="kamusPageSize" class="border border-slate-300 rounded px-2 py-1 text-xs bg-white">
+              <option value="25" selected>25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead class="bg-slate-100 text-slate-700 text-xs uppercase tracking-wider">
+              <tr>
+                <th class="py-3 px-3 w-14">No</th>
+                <th class="py-3 px-3 w-44">Bidang</th>
+                <th class="py-3 px-3 w-1/4">Istilah</th>
+                <th class="py-3 px-3 w-28">Bahasa</th>
+                <th class="py-3 px-3">Arti</th>
+                <th class="py-3 px-3 w-20 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="kamusTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+
+        <div id="kamusPagination" class="flex items-center justify-between pt-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SUMBER PERATURAN -->
+    <section id="tab-peraturan" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3" id="peraturanTypePills"></div>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Sumber Peraturan &amp; Yurisprudensi</h2>
+            <p class="text-xs text-slate-500">478 referensi Undang-Undang, PERMA, Putusan MK, Yurisprudensi, dan UU Keperdataan.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="peraturanSearch" type="search" placeholder="Cari nomor, tentang, bidang..." class="px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 w-full sm:w-64" />
+            <select id="peraturanTypeFilter" class="px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+              <option value="ALL">Semua Jenis (478)</option>
+              <option value="Undang-Undang">Undang-Undang (300)</option>
+              <option value="Putusan MK">Putusan MK (50)</option>
+              <option value="UU Keperdataan">UU Keperdataan (50)</option>
+              <option value="PERMA">PERMA (48)</option>
+              <option value="Yurisprudensi">Yurisprudensi (30)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-500 border-t border-slate-100 pt-3">
+          <span id="peraturanCountInfo">Menampilkan 0 hasil</span>
+          <div class="flex items-center gap-2">
+            <label for="peraturanPageSize">Tampil:</label>
+            <select id="peraturanPageSize" class="border border-slate-300 rounded px-2 py-1 text-xs bg-white">
+              <option value="25" selected>25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead class="bg-slate-100 text-slate-700 text-xs uppercase tracking-wider">
+              <tr>
+                <th class="py-3 px-3 w-36">Jenis</th>
+                <th class="py-3 px-3 w-52">Nomor / Putusan</th>
+                <th class="py-3 px-3">Tentang / Kaidah Hukum</th>
+                <th class="py-3 px-3 w-40">Bidang / Topik</th>
+                <th class="py-3 px-3 w-20 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="peraturanTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+
+        <div id="peraturanPagination" class="flex items-center justify-between pt-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: TAFSIRAN KUHP -->
+    <section id="tab-kuhp" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Tafsiran KUHP Baru (UU No. 1 Tahun 2023)</h2>
+            <p class="text-xs text-slate-500">440 pasal unik (Pasal 1–310) lengkap dengan materi pokok, penjelasan, dan unsur-unsur delik.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="kuhpSearch" type="search" placeholder="Cari nomor pasal, materi, unsur..." class="px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 w-full sm:w-64" />
+            <select id="kuhpBookFilter" class="px-3 py-2 text-sm rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+              <option value="ALL">Semua Pasal (440)</option>
+              <option value="Buku I (Aturan Umum)">Buku I — Aturan Umum (Ps. 1–180)</option>
+              <option value="Buku II (Tindak Pidana)">Buku II — Tindak Pidana (Ps. 188–310)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-500 border-t border-slate-100 pt-3">
+          <span id="kuhpCountInfo">Menampilkan 0 hasil</span>
+          <div class="flex items-center gap-2">
+            <label for="kuhpPageSize">Tampil:</label>
+            <select id="kuhpPageSize" class="border border-slate-300 rounded px-2 py-1 text-xs bg-white">
+              <option value="12" selected>12 Kartu</option>
+              <option value="24">24 Kartu</option>
+              <option value="48">48 Kartu</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="kuhpCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <div id="kuhpPagination" class="flex items-center justify-between pt-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: ANALISIS PERKARA & HABITS -->
+    <section id="tab-analisis" class="tab-panel hidden space-y-5">
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-subtab="workbench" class="subtab-btn active px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-200 bg-white transition">Lembar Kerja 25 Komponen</button>
+        <button type="button" data-subtab="checklist" class="subtab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-200 bg-white transition">Checklist Berpikir (15)</button>
+        <button type="button" data-subtab="habits" class="subtab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-200 bg-white transition">Matriks 20 Tahap Habits</button>
+        <button type="button" data-subtab="thinking" class="subtab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-200 bg-white transition">Legal Thinking Matrix &amp; Habits Wajib</button>
+      </div>
+
+      <!-- Subtab: Workbench 25 Komponen -->
+      <div id="subtab-workbench" class="subtab-panel bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Rumus Menganalisis Perkara Hukum (25 Komponen)</h2>
+            <p class="text-xs text-slate-500">Isi uraian analisis perkara Anda secara langsung. Progres tersimpan otomatis di browser.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="copyAnalysisBtn" type="button" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Salin Hasil Analisis</button>
+            <button id="resetAnalysisBtn" type="button" class="px-3.5 py-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">Reset Form</button>
+          </div>
+        </div>
+        <div id="rumusFormList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Subtab: Checklist Berpikir 15 -->
+      <div id="subtab-checklist" class="subtab-panel hidden bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Checklist Berpikir Mahasiswa Hukum (15 Poin)</h2>
+            <p class="text-xs text-slate-500">Centang setiap pertanyaan analitis yang sudah Anda selesaikan saat membedah perkara.</p>
+          </div>
+          <button id="resetChecklistBtn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700">Reset Checklist</button>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
+          <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+            <span>Progres Kesiapan Analisis</span>
+            <span id="checklistProgressText" class="text-emerald-700">0 / 15 (0%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="checklistProgressBar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+        <div id="checklistContainer" class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden"></div>
+      </div>
+
+      <!-- Subtab: Matriks 20 Tahap Habits -->
+      <div id="subtab-habits" class="subtab-panel hidden bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Matriks Habits Mahasiswa Hukum (20 Tahap)</h2>
+          <p class="text-xs text-slate-500">Alur sistematis membedah perkara hukum dari pembacaan utuh hingga penyusunan kesimpulan.</p>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead class="bg-slate-100 text-slate-700 text-xs uppercase tracking-wider">
+              <tr>
+                <th class="py-3 px-3 w-16">Tahap</th>
+                <th class="py-3 px-3 w-1/4">Habit (Kebiasaan)</th>
+                <th class="py-3 px-3 w-1/3">Pertanyaan yang Harus Diajukan</th>
+                <th class="py-3 px-3">Tujuan</th>
+              </tr>
+            </thead>
+            <tbody id="habitsTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Subtab: Legal Thinking Matrix & Habits Wajib -->
+      <div id="subtab-thinking" class="subtab-panel hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Legal Thinking Matrix (10 Fokus)</h2>
+            <p class="text-xs text-slate-500">Kerangka pertanyaan kritis untuk menghasilkan output analisis hukum.</p>
+          </div>
+          <div id="thinkingMatrixList" class="space-y-2.5"></div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Habits Wajib Mahasiswa Hukum (10 Kebiasaan)</h2>
+            <p class="text-xs text-slate-500">Rutinitas harian untuk membangun ketajaman legal reasoning.</p>
+          </div>
+          <div id="habitsWajibList" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-4 bg-slate-50">
+        <div>
+          <span id="modalBadge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800"></span>
+          <h3 id="modalTitle" class="text-base sm:text-lg font-bold text-slate-900 mt-1.5"></h3>
+        </div>
+        <button id="closeDetailModalBtn" type="button" class="text-slate-400 hover:text-slate-700 text-2xl leading-none px-1" aria-label="Tutup">&times;</button>
+      </div>
+      <div id="modalBody" class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed"></div>
+      <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+        <button id="modalBookmarkBtn" type="button" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold transition">Simpan Bookmark</button>
+        <div class="flex items-center gap-2">
+          <button id="modalCopyBtn" type="button" class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Salin Teks</button>
+          <button id="modalCloseFooterBtn" type="button" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold transition">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bookmarks Modal -->
+  <div id="bookmarksModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Bookmark Tersimpan</h3>
+          <p class="text-xs text-slate-500">Daftar asas, istilah, peraturan, dan pasal KUHP yang Anda tandai.</p>
+        </div>
+        <button id="closeBookmarksModalBtn" type="button" class="text-slate-400 hover:text-slate-700 text-2xl leading-none px-1" aria-label="Tutup">&times;</button>
+      </div>
+      <div id="bookmarksList" class="p-5 overflow-y-auto space-y-2.5 flex-1"></div>
+      <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
+        <button id="clearAllBookmarksBtn" type="button" class="text-xs font-semibold text-rose-600 hover:text-rose-700">Hapus Semua Bookmark</button>
+        <button id="closeBookmarksFooterBtn" type="button" class="px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-semibold">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg border border-slate-700"></div>
+
+  <footer class="mt-auto border-t border-slate-200 bg-white py-4 px-4 sm:px-6 text-center text-xs text-slate-500">
+    Sumber Data: <strong>MENJADI AHLI HUKUM S1.xlsx</strong> · Aplikasi Web (PWA) di Vercel · Mendukung akses publik &amp; mode offline.
+  </footer>
+
+    <script src="./app.js" defer></script>
+</body>
+</html>
